@@ -1,0 +1,15 @@
+{
+  "name": "the-private-wings-platform",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["apps/web", "apps/cms"],
+  "scripts": {
+    "dev": "concurrently -k -n WEB,CMS -c cyan,magenta \"npm:dev:web\" \"npm:dev:cms\"",
+    "dev:web": "npm --workspace @tpw/web run dev",
+    "dev:cms": "npm --workspace @tpw/cms run dev",
+    "build": "npm run build:web && npm run build:cms",
+    "build:web": "npm --workspace @tpw/web run build",
+    "build:cms": "npm --workspace @tpw/cms run build"
+  },
+  "devDependencies": { "concurrently": "10.1.0" }
+}

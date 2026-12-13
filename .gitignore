@@ -1,0 +1,14 @@
+node_modules/
+.next/
+dist/
+/assets/
+.env
+.env.local
+.env.*
+!.env.example
+!**/.env.example
+apps/cms/.env
+apps/web/.env
+apps/cms/media/
+apps/cms/src/payload-types.ts
+*.log

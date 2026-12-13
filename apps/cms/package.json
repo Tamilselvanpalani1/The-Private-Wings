@@ -1,0 +1,33 @@
+{
+  "name": "@tpw/cms",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "next dev --hostname 0.0.0.0 --port 3000",
+    "build": "next build",
+    "start": "next start --hostname 0.0.0.0 --port 3000",
+    "generate:types": "payload generate:types",
+    "seed": "node --env-file=.env --import tsx scripts/seed.ts",
+    "check:smtp": "node --env-file=.env scripts/check-smtp.mjs"
+  },
+  "dependencies": {
+    "@payloadcms/db-mongodb": "3.96.0",
+    "@payloadcms/email-nodemailer": "^3.96.0",
+    "@payloadcms/next": "3.96.0",
+    "@payloadcms/richtext-lexical": "3.96.0",
+    "graphql": "16.12.0",
+    "next": "16.5.1",
+    "payload": "3.96.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.11",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3"
+  }
+}
