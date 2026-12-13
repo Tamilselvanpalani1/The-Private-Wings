@@ -44,3 +44,9 @@ Before production, verify delivery with test credentials and add rate limiting/b
 ## Project files
 
 The active website is the Vue app in `apps/web`, with the Payload CMS in `apps/cms`. Run `npm run dev` from the repository root. Legacy static preview files are not part of the application.
+
+## Hostinger deployment
+
+This repository has a static Vue frontend and a persistent Payload/Next.js backend. Deploy the CMS as a Hostinger Node.js Web App on a subdomain such as `cms.theprivatewings.com`, with the repository root as the app directory, Node.js 22, build command `npm run build:cms`, and start command `npm start`. Set production environment variables in Hostinger's app settings: `DATABASE_URL`, `PAYLOAD_SECRET`, `PAYLOAD_PUBLIC_SERVER_URL=https://cms.theprivatewings.com`, `WEB_ORIGIN=https://theprivatewings.com,https://www.theprivatewings.com`, and SMTP values. Do not upload `.env` files. The CMS build prepares Next.js standalone output and removes copied local environment files.
+
+Build the Vue frontend with `VITE_CMS_URL=https://cms.theprivatewings.com` set at build time, then upload the contents of `apps/web/dist` to the main domain's document root. The included `.htaccess` supports direct navigation to Vue routes on Apache hosting. Before replacing an existing WordPress site, make and verify a full backup; retain DNS MX records so existing email delivery is unaffected. The CMS needs a MongoDB Atlas URI and Atlas network access for the Hostinger runtime.
