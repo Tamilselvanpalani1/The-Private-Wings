@@ -1,0 +1,53 @@
+name: Deploy Vue website to Hostinger
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'apps/web/**'
+      - 'package.json'
+      - 'package-lock.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-vue-website
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Vue website
+        run: npm run build:web
+        env:
+          VITE_CMS_URL: https://cms.theprivatewings.com
+
+      - name: Upload website build to Hostinger over SSH
+        uses: appleboy/scp-action@v1.0.0
+        with:
+          host: ${{ secrets.HOSTINGER_SSH_HOST }}
+          username: ${{ secrets.HOSTINGER_SSH_USERNAME }}
+          key: ${{ secrets.HOSTINGER_SSH_PRIVATE_KEY }}
+          port: ${{ secrets.HOSTINGER_SSH_PORT }}
+          fingerprint: ${{ secrets.HOSTINGER_SSH_FINGERPRINT }}
+          source: 'apps/web/dist/*'
+          target: ${{ secrets.HOSTINGER_WEB_ROOT }}
+          strip_components: 3
+          overwrite: true
