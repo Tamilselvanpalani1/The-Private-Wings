@@ -1,6 +1,7 @@
 node_modules/
 .next/
 dist/
+/deploy/
 /assets/
 .env
 .env.local
