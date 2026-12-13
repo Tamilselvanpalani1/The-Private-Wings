@@ -1,0 +1,49 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="640"
+  height="144"
+  viewBox="0 0 640 144"
+  role="img"
+  aria-labelledby="title"
+>
+  <title id="title">The Private Wings — Where Time Meets Luxury</title>
+  <circle
+    cx="72"
+    cy="72"
+    r="55"
+    fill="none"
+    stroke="#D46A38"
+    stroke-width="2"
+  />
+  <text
+    x="72"
+    y="91"
+    text-anchor="middle"
+    fill="#F4F7F9"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="58"
+  >
+    W
+  </text>
+  <text
+    x="154"
+    y="67"
+    fill="#F4F7F9"
+    font-family="Arial, Helvetica, sans-serif"
+    font-size="25"
+    font-weight="700"
+    letter-spacing="5"
+  >
+    THE PRIVATE WINGS
+  </text>
+  <text
+    x="156"
+    y="101"
+    fill="#B8C7D4"
+    font-family="Arial, Helvetica, sans-serif"
+    font-size="13"
+    letter-spacing="4"
+  >
+    WHERE TIME MEETS LUXURY
+  </text>
+</svg>

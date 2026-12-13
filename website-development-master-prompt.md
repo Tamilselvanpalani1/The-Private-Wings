@@ -131,14 +131,13 @@ CTA: **Find Your Aircraft**
 - Do not imply ownership, direct operational control or unverified local partnerships.
 
 ### 7. Empty-leg introduction
-  
- - Explain in plain language that empty legs are repositioning flights that may be offered when an aircraft is moving without passengers.
+
+- Explain in plain language that empty legs are repositioning flights that may be offered when an aircraft is moving without passengers.
 - Explain that routes, dates, aircraft and prices can change, and schedules may change or be withdrawn.
 - Show a small opportunity-listing module with departure, destination, date, aircraft model, passenger capacity, indicative price and enquiry action only if connected to a maintained, approved data source.
 - If no live data source exists, show an explicit “Ask about current opportunities” state rather than fabricated routes or prices.
 - Include an enquiry CTA and WhatsApp option, with no guaranteed discount claim.
 - Link to the dedicated **Empty Leg Flights** page.
-
 
 ### Empty-leg country tabs and changing API payload
 
@@ -156,6 +155,7 @@ Filtering rules:
 Display departure and destination, local travel date/time where supplied, flight duration when supplied, aircraft model or a neutral “Aircraft details on request” fallback, passenger capacity when supplied, and an enquiry action. Only show a price when the API provides an approved customer-facing offer (`offerPrice` with `offerPriceApplies` true); otherwise show “Price on request”. Do not expose `flightCost`, `listPrice`, operator names, registration numbers, internal IDs or other operational fields as customer-facing data unless separately approved. Never calculate or claim a discount from internal pricing fields.
 
 Support changing/paginated datasets, loading, error, and empty states. An empty India or Europe tab should explain that no opportunities are currently listed for that market and invite the visitor to enquire. Do not fill an empty market with fictional/sample flights. Include a “Last updated” label only when a trustworthy feed timestamp is available. Make the data source replaceable through a documented integration/configuration point and ensure expired, withdrawn or unavailable offers are not displayed as bookable.
+
 ### 8. Trust and advisory approach
 
 Explain the independent advisory / brokerage model accurately: The Private Wings helps clients explore and coordinate options with relevant third-party providers. Use no fabricated claims about operator checks, safety processes, credentials, partnerships, client numbers or performance. Do not make safety guarantees. If the company later provides approved evidence, add a factual, reviewable trust section.
@@ -246,5 +246,3 @@ The finished site should make it immediately clear:
 5. Which information is indicative and which details depend on provider confirmation.
 
 Create original, polished page layouts and reusable components. Keep copy concise and credible. Make every button and navigation link work, ensure forms have complete states, and do not ship any invented contact details, aircraft availability, prices, live routes, partnerships or credentials.
-
-

@@ -5,9 +5,9 @@ on:
     branches:
       - master
     paths:
-      - 'apps/web/**'
-      - 'package.json'
-      - 'package-lock.json'
+      - "apps/web/**"
+      - "package.json"
+      - "package-lock.json"
   workflow_dispatch:
 
 permissions:
@@ -47,7 +47,7 @@ jobs:
           key: ${{ secrets.HOSTINGER_SSH_PRIVATE_KEY }}
           port: ${{ secrets.HOSTINGER_SSH_PORT }}
           fingerprint: ${{ secrets.HOSTINGER_SSH_FINGERPRINT }}
-          source: 'apps/web/dist/*'
+          source: "apps/web/dist/*"
           target: ${{ secrets.HOSTINGER_WEB_ROOT }}
           strip_components: 3
           overwrite: true
