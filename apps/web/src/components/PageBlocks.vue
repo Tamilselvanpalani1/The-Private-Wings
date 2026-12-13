@@ -43,9 +43,32 @@ function heroLines(block) {
   return (block.showCharterForm && !heading.includes('\n') ? heading.replace(/\.\s+/g, '.\n') : heading).split('\n')
 }
 
+const bundledMedia = new Set([
+  'cabin.jpg', 'car.jpg', 'dog-travel.jpg', 'earth-blue-marble.jpg', 'hero-jet.jpg',
+  'hotel.jpg', 'jet-apron.jpg', 'jet-clouds.jpg', 'jet-sunset.jpg', 'jet-terminal.jpg', 'yacht.jpg',
+])
+const bundledDestinationMedia = new Set([
+  'abu-dhabi.jpg', 'bengaluru.jpg', 'chennai.jpg', 'delhi.jpg', 'doha.jpg', 'dubai.jpg',
+  'geneva.jpg', 'hyderabad.jpg', 'london.jpg', 'milan.jpg', 'mumbai.jpg', 'nice.jpg', 'paris.jpg',
+])
+
 function asset(value) {
   if (!value) return ''
-  const selected = typeof value === 'string' ? (value.startsWith('/') || value.startsWith('http') ? value : image(value)) : value.url || value.sizes?.hero?.url || value.sizes?.card?.url || ''
+  const selected = typeof value === 'string'
+    ? (value.startsWith('/') || value.startsWith('http') ? value : image(value))
+    : value.url || value.sizes?.hero?.url || value.sizes?.card?.url || ''
+
+  // Seeded Payload media is also bundled with the static Vue site. Prefer that
+  // copy so these images keep working on shared hosting even when CMS media
+  // storage is unavailable. Newly uploaded CMS files continue to use their CMS URL.
+  const filename = typeof value === 'object'
+    ? value.filename || selected.split('/').pop()?.split('?')[0]
+    : selected.split('/').pop()?.split('?')[0]
+  if (selected.includes('/api/media/file/') && filename) {
+    if (bundledDestinationMedia.has(filename.toLowerCase())) return image(`destinations/${filename}`)
+    if (bundledMedia.has(filename.toLowerCase())) return image(filename)
+  }
+
   return selected.startsWith('/api/') ? `${import.meta.env.VITE_CMS_URL || 'http://localhost:3000'}${selected}` : selected
 }
 function textValue(value) { return typeof value === 'string' ? value : value?.title || '' }
